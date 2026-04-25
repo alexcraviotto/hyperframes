@@ -1,6 +1,7 @@
 import { useRef, useCallback } from "react";
 import { usePlayerStore, liveTime, type TimelineElement } from "../store/playerStore";
 import { useMountEffect } from "../../hooks/useMountEffect";
+import { isEditableTarget } from "../../utils/timelineDiscovery";
 
 interface PlaybackAdapter {
   play: () => void;
@@ -967,7 +968,7 @@ export function useTimelinePlayer() {
 
   useMountEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.code === "Space" && e.target === document.body) {
+      if (e.code === "Space" && !isEditableTarget(e.target)) {
         e.preventDefault();
         togglePlayRef.current();
       }
